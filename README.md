@@ -7,7 +7,7 @@
 
 **Zero-copy CUDA Graph + TensorRT 11.4 RIFE v4.6 AI frame interpolation built directly into `mpv 0.42` — for Windows & Linux.**
 
-No VapourSynth, no Python frame server, no CPU texture copies: NVDEC hardware-decoded frames stay in CUDA device memory through color conversion, high-priority scene-cut detection, TensorRT FP16 inference (captured into a single CUDA graph per frame), and Vulkan `gpu-next` zero-copy presentation.
+No VapourSynth, no Python frame server, no CPU texture copies: NVDEC hardware-decoded frames stay in CUDA device memory through color conversion, high-priority scene-cut detection, TensorRT FP16 inference (captured into a single CUDA graph per frame), and `gpu-next` zero-copy CUDA interop presentation (`OpenGL` on Linux, `Vulkan` on Windows).
 
 - **Project Page:** https://noobfromua-yt.github.io/mpv-NFUA/
 - **Latest Release:** https://github.com/NoobFromUA-YT/mpv-NFUA/releases/latest

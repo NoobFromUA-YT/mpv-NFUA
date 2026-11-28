@@ -88,16 +88,16 @@ Useful flags: `--dir <path>`, `--register`, `--no-prompt`, `--skip-bench`, `--bu
 
 ---
 
-## Verified Benchmarks (RTX 4070 Ti, 3840x2160 @ 160 Hz)
+## Verified Benchmarks (RTX 4070 Ti, 144 Hz Preset Cap)
 
 Measured via `rife-bench` (40 runs on Linux driver `595.99`, 20 runs on Windows driver `596.21`; **Max Output FPS** from a `24 fps` source = `1000/ms + 24`):
 
-| Resolution | Flow Mode | Max Output FPS (24 fps src) | Windows (`ms`) | Linux (`ms`) | Auto Multiplier (160 Hz) |
+| Resolution | Flow Mode | Max Output FPS (24 fps src) | Windows (`ms`) | Linux (`ms`) | Auto Multiplier (144 Hz max) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **720p** (`1280x720`) | Full | **`~404 FPS`** | `2.70 ms` | `2.63 ms` | `24->6x`, `30->5x`, `60->2x` |
+| **720p** (`1280x720`) | Full | **`~404 FPS`** | `2.70 ms` | `2.63 ms` | `24->6x`, `30->4x`, `60->2x` |
 | **720p** (`1280x720`) | Half | **`~570 FPS`** | `1.82 ms` | `1.83 ms` | (used on high fps) |
 | **1080p** (`1920x1080`) | Full | **`~158 FPS`** | `7.42 ms` | `7.45 ms` | — |
-| **1080p** (`1920x1080`) | Half | **`~223 FPS`** | `5.04 ms` | `5.03 ms` | `24->6x`, `30->5x`, `60->2x` |
+| **1080p** (`1920x1080`) | Half | **`~223 FPS`** | `5.04 ms` | `5.03 ms` | `24->6x`, `30->4x`, `60->2x` |
 | **1440p** (`2560x1440`) | Full | **`~91 FPS`** | `14.74 ms` | `14.84 ms` | — |
 | **1440p** (`2560x1440`) | Half | **`~120 FPS`** | `10.42 ms` | `10.42 ms` | `24->4x`, `30->3x`, `60->2x` |
 | **4K** (`3840x2160`) | Half | **`~66 FPS`** (`30->60 live`) | `23.89 ms` | `24.03 ms` | `24->2x`, `30->2x` (`50/60`: off) |

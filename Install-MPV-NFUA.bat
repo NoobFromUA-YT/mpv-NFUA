@@ -442,7 +442,7 @@ if (-not $SkipBench) {
         throw "rife-bench.exe produced no benchmark results."
     }
 
-    $screenFps = 160
+    $screenFps = 144
     try {
         $detected = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue |
             Where-Object { $_.CurrentRefreshRate -ge 20 } |
@@ -452,6 +452,7 @@ if (-not $SkipBench) {
             $screenFps = [int]$detected
         }
     } catch {}
+    if ($screenFps -gt 144) { $screenFps = 144 }
 
     $presetDir = Join-Path $InstallDir "portable_config\script-opts"
     New-Item -ItemType Directory -Force -Path $presetDir | Out-Null

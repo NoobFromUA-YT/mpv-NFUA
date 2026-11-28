@@ -526,7 +526,8 @@ if [[ "$SKIP_BENCH" -eq 0 ]]; then
             if [[ -n "$kr_int" ]] && (( kr_int >= 20 )); then SCREEN_FPS="$kr_int"; fi
         fi
     fi
-    SCREEN_FPS="${SCREEN_FPS:-160}"
+    SCREEN_FPS="${SCREEN_FPS:-144}"
+    if (( SCREEN_FPS > 144 )); then SCREEN_FPS=144; fi
 
     PRESET_DIR="$INSTALL_DIR/portable_config/script-opts"
     mkdir -p "$PRESET_DIR"

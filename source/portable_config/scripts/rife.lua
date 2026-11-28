@@ -16,8 +16,8 @@ local o = {
     -- Empty = remember the last model chosen via Alt+m / Alt+M (defaults to v4.6).
     -- Set e.g. model=v4.26 in rife.conf or --script-opts=rife-model=v4.26 to force one at startup.
     model = "",
-    -- The screen's refresh rate (the assessor measures it).
-    screen_fps = 160,
+    -- The screen's refresh rate (the assessor measures it, capped at 144 Hz max by default).
+    screen_fps = 144,
     -- 4K videos (wider than 1440p) get RIFE only up to this frame rate.
     uhd_max_fps = 30,
     -- Fallback throughput (megapixels/sec) when a model has no benchmark preset yet.
@@ -43,6 +43,7 @@ local FULL_FLOW_MAX_PIXELS = 2560 * 1440
 local MIN_SIDE = 128
 local MAX_SIDE = 4096
 local MAX_MULTIPLIER = 16
+local MAX_AUTO_SCREEN_FPS = 144
 local UHD_MIN_LONG_SIDE = 2561
 local SLICE_MS, SLICE_GAP_MS = 6, 1
 local FPS_ALLOWANCE = 0.5
@@ -532,16 +533,17 @@ end
 
 -- The screen's refresh rate: mpv's own reading once a window is open, else xrandr /
 -- Wayland outputs on Linux or Win32_VideoController on Windows, else nil.
+-- Capped at MAX_AUTO_SCREEN_FPS unless manually overridden in rife.conf.
 local function detect_screen_fps()
     local fps = mp.get_property_number("display-fps")
-    if fps and fps > 20 then return math.floor(fps + 0.5) end
+    if fps and fps > 20 then return math.min(math.floor(fps + 0.5), MAX_AUTO_SCREEN_FPS) end
     if package.config:sub(1, 1) ~= "/" then
         local r = mp.command_native({ name = "subprocess", playback_only = false,
             capture_stdout = true,
             args = { "powershell", "-NoProfile", "-Command",
                      "(Get-CimInstance Win32_VideoController | Where-Object { $_.CurrentRefreshRate -ge 20 } | Sort-Object CurrentRefreshRate -Descending | Select-Object -First 1 -ExpandProperty CurrentRefreshRate)" } })
         local rate = r and r.status == 0 and tonumber((r.stdout or ""):match("%d+"))
-        if rate and rate >= 20 then return rate end
+        if rate and rate >= 20 then return math.min(rate, MAX_AUTO_SCREEN_FPS) end
         return nil
     end
     local r = mp.command_native({ name = "subprocess", playback_only = false,
@@ -549,7 +551,7 @@ local function detect_screen_fps()
     if r and r.status == 0 and r.stdout then
         for line in r.stdout:gmatch("[^\n]+") do
             local rate = tonumber(line:match("([%d%.]+)%*") or "")
-            if rate and rate >= 20 then return math.floor(rate + 0.5) end
+            if rate and rate >= 20 then return math.min(math.floor(rate + 0.5), MAX_AUTO_SCREEN_FPS) end
         end
     end
     local wr = mp.command_native({ name = "subprocess", playback_only = false,
@@ -558,7 +560,7 @@ local function detect_screen_fps()
         for line in wr.stdout:gmatch("[^\n]+") do
             if line:find("current", 1, true) then
                 local rate = tonumber(line:match("([%d%.]+)%s*Hz"))
-                if rate and rate >= 20 then return math.floor(rate + 0.5) end
+                if rate and rate >= 20 then return math.min(math.floor(rate + 0.5), MAX_AUTO_SCREEN_FPS) end
             end
         end
     end
@@ -567,7 +569,7 @@ local function detect_screen_fps()
     if kr and kr.status == 0 and kr.stdout then
         for line in kr.stdout:gmatch("[^\n]+") do
             local rate = tonumber(line:match("@([%d%.]+)%*") or line:match("@([%d%.]+).*current"))
-            if rate and rate >= 20 then return math.floor(rate + 0.5) end
+            if rate and rate >= 20 then return math.min(math.floor(rate + 0.5), MAX_AUTO_SCREEN_FPS) end
         end
     end
     return nil

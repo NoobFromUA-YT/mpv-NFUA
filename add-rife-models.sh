@@ -446,11 +446,11 @@ detect_screen_fps() {
         fps="$(xrandr --current 2>/dev/null | grep -oE '[0-9]+(\.[0-9]+)?\*' | head -n 1 | tr -d '*' || true)"
     fi
     if [[ -n "$fps" ]]; then
-        python3 -c "import sys; print(int(round(float(sys.argv[1]))))" "$fps" 2>/dev/null || echo "160"
+        python3 -c "import sys; print(int(round(float(sys.argv[1]))))" "$fps" 2>/dev/null || echo "144"
     elif [[ -f "$OPTS_DIR/rife-preset.conf" ]]; then
         awk -F= '/^screen_fps=/ { print $2; exit }' "$OPTS_DIR/rife-preset.conf"
     else
-        echo "160"
+        echo "144"
     fi
 }
 
@@ -468,7 +468,8 @@ if [[ "$DO_COMPILE" -eq 1 && "${#added_idxs[@]}" -gt 0 ]]; then
     else
         step "Compiling TensorRT engines & calibrating newly added models"
         screen_fps="$(detect_screen_fps)"
-        screen_fps="${screen_fps:-160}"
+        screen_fps="${screen_fps:-144}"
+        if (( screen_fps > 144 )); then screen_fps=144; fi
         for idx in "${added_idxs[@]}"; do
             id="${M_ID[$idx]}"
             label="${M_LABEL[$idx]}"

@@ -511,11 +511,12 @@ if ($WantCompile -and $addedModels.Count -gt 0) {
         Write-Warning "rife-bench.exe not found; TensorRT engines will compile on first playback."
     } else {
         Write-Step "Compiling TensorRT engines & calibrating newly added models"
-        $screenFps = 160
+        $screenFps = 144
         try {
             $rates = Get-CimInstance Win32_VideoController | Where-Object { $_.CurrentRefreshRate -ge 20 } | Sort-Object CurrentRefreshRate -Descending | Select-Object -First 1 -ExpandProperty CurrentRefreshRate
             if ($rates) { $screenFps = [int]$rates }
         } catch {}
+        if ($screenFps -gt 144) { $screenFps = 144 }
 
         foreach ($m in $addedModels) {
             Write-Host "  Compiling & timing $($m.Label) (align=$($m.Align))..."

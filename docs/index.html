@@ -343,7 +343,7 @@
       --label-3: "Max FPS (24 fps src)";
       --label-4: "Windows (ms)";
       --label-5: "Linux (ms)";
-      --label-6: "Auto (160 Hz)";
+      --label-6: "Auto (144 Hz max)";
     }
     .models-table {
       --label-1: "Model";
@@ -633,7 +633,7 @@ cp -r ../source/video/filter/* video/filter/
       </div>
       <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
         <table class="bench-table">
-          <caption id="bench-cap">NVIDIA GeForce RTX 4070 Ti @ 160 Hz (Potential Output FPS from 24 fps source &amp; GPU ms/frame)</caption>
+          <caption id="bench-cap">NVIDIA GeForce RTX 4070 Ti (144 Hz preset cap; Potential Output FPS from 24 fps source &amp; GPU ms/frame)</caption>
           <thead>
             <tr>
               <th scope="col">Resolution</th>
@@ -641,7 +641,7 @@ cp -r ../source/video/filter/* video/filter/
               <th scope="col">Max FPS (24 fps src)</th>
               <th scope="col">Windows (Driver 596.21)</th>
               <th scope="col">Linux (Driver 595.99)</th>
-              <th scope="col">Auto (160 Hz)</th>
+              <th scope="col">Auto (144 Hz max)</th>
             </tr>
           </thead>
           <tbody>
@@ -651,7 +651,7 @@ cp -r ../source/video/filter/* video/filter/
               <td><strong>~404 FPS</strong></td>
               <td>2.70 ms</td>
               <td>2.63 ms</td>
-              <td>24-&gt;6x, 30-&gt;5x, 60-&gt;2x</td>
+              <td>24-&gt;6x, 30-&gt;4x, 60-&gt;2x</td>
             </tr>
             <tr>
               <th scope="row">720p (1280x720)</th>
@@ -675,7 +675,7 @@ cp -r ../source/video/filter/* video/filter/
               <td><strong>~223 FPS</strong></td>
               <td>5.04 ms</td>
               <td>5.03 ms</td>
-              <td>24-&gt;6x, 30-&gt;5x, 60-&gt;2x</td>
+              <td>24-&gt;6x, 30-&gt;4x, 60-&gt;2x</td>
             </tr>
             <tr>
               <th scope="row">1440p (2560x1440)</th>
